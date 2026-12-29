@@ -1,17 +1,25 @@
 import { useEffect, useState } from 'react';
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, BrainCircuit, Check, ChevronDown,
-  Code2, ExternalLink, GraduationCap, Laptop2, MapPin, Menu, Moon, Send,
+  ArrowRight, ArrowUpRight, BrainCircuit, Check,
+  Code2, Download, ExternalLink, Github, GraduationCap, Laptop2, MapPin, Menu, Moon, Send,
   Sparkles, Sun, X,
 } from 'lucide-react';
 
 const email = 'fahadfaheem137@gmail.com';
+const resumePath = '/assets/fahad-faheem-cv-redacted.pdf';
+const lifeLinkRepository = 'https://github.com/Fahadfaheem320/Life-Link';
 
 const skills = [
   { title: 'Programming', items: ['Python'], note: 'Building a strong programming foundation.' },
   { title: 'Web development', items: ['Flask', 'HTML', 'CSS', 'JavaScript'], note: 'Applied in practical web projects.' },
   { title: 'Data', items: ['SQLite'], note: 'Relational data for application projects.' },
   { title: 'Ways of working', items: ['AI-assisted development', 'Vibe coding'], note: 'Using modern tools while growing core development skills.' },
+];
+
+const lifeLinkScreenshots = [
+  { src: '/assets/lifelink-homepage.png', alt: 'LifeLink home page with donor-search and donor-registration actions' },
+  { src: '/assets/lifelink-how-it-works.png', alt: 'LifeLink process section describing donor search, blood requests, and coordination' },
+  { src: '/assets/lifelink-footer.png', alt: 'LifeLink community sign-up callout and site footer' },
 ];
 
 const education = [
@@ -50,6 +58,7 @@ function Nav({ dark, toggleTheme }) {
         {links.map(([label, href]) => (
           <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
         ))}
+        <a className="nav-resume" href={resumePath} download>Download CV <Download size={14} /></a>
         <a className="nav-contact" href="#contact" onClick={() => setOpen(false)}>Let’s talk <ArrowUpRight size={14} /></a>
       </nav>
       <div className="nav-actions">
@@ -68,34 +77,17 @@ function Hero() {
   return (
     <section className="hero page-width" id="home">
       <div className="hero-copy">
-        <div className="eyebrow"><span className="eyebrow-line" /> INTRODUCING MYSELF</div>
-        <h1>Curious mind.<br /><span>Building what’s next.</span></h1>
-        <p className="hero-name">I’m <strong>Fahad Faheem</strong> — an Artificial Intelligence student with a growing focus on Python and thoughtful software.</p>
-        <div className="hero-buttons">
-          <a className="button button-dark" href="#projects">Explore my work <ArrowDownRight size={17} /></a>
-          <a className="button button-quiet" href="#contact">Get in touch <ArrowUpRight size={16} /></a>
+        <h1>Hi, I am Fahad,<br /><span>AI Student &amp;</span><br />Developer.</h1>
+        <span className="hero-accent" />
+        <p className="hero-name">I’m an Artificial Intelligence student focused on Python and practical software. I enjoy building useful tools and learning through hands-on projects.</p>
+        <div className="hero-stats" aria-label="Portfolio highlights">
+          <div><strong>02</strong><span>Featured projects</span></div>
+          <div><strong>03</strong><span>Certificates</span></div>
         </div>
-        <div className="availability"><span className="availability-dot" /> Open to entry-level opportunities</div>
       </div>
-      <div className="hero-art" aria-label="Abstract illustration representing learning and software development">
-        <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-        <div className="art-grid" />
-        <div className="art-card art-card-main">
-          <div className="art-card-top"><span className="art-window-dots">● ● ●</span><span>learning.log</span></div>
-          <div className="code-lines">
-            <p><i>01</i><span><b>from</b> ideas <b>import</b> impact</span></p>
-            <p><i>02</i><span><b>def</b> keep_building():</span></p>
-            <p><i>03</i><span className="indent"><b>return</b> curiosity</span></p>
-            <p><i>04</i><span className="indent">.and_practice()</span></p>
-          </div>
-          <div className="art-card-footer"><span className="footer-dot" /> Always learning</div>
-        </div>
-        <div className="floating-chip chip-ai"><BrainCircuit size={17} /><span>AI &amp; ideas</span></div>
-        <div className="floating-chip chip-python"><Code2 size={17} /><span>Python</span></div>
-        <div className="art-index">01 <span>—</span> PORTFOLIO</div>
-        <div className="art-stamp">LEARN<br />BUILD<br />REPEAT<span>↗</span></div>
+      <div className="hero-art">
+        <img className="hero-portrait" src="/assets/fahad-faheem-profile.webp" alt="Portrait of Fahad Faheem" />
       </div>
-      <a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ChevronDown size={15} /></a>
     </section>
   );
 }
@@ -179,7 +171,10 @@ function ProjectModal({ onClose }) {
             <li><Check size={15} /> Database-backed donor information</li>
           </ul>
           <div className="modal-tech"><span>Python</span><span>Flask</span><span>SQLite</span></div>
-          <p className="project-note">Repository and live demo links have not been provided.</p>
+          <a className="button button-dark project-repository" href={lifeLinkRepository} target="_blank" rel="noreferrer">
+            <Github size={16} /> View source on GitHub <ExternalLink size={14} />
+          </a>
+          <p className="project-note">A live demo link has not been provided.</p>
         </div>
       </section>
     </div>
@@ -188,36 +183,94 @@ function ProjectModal({ onClose }) {
 
 function Projects() {
   const [showDetails, setShowDetails] = useState(false);
+  const [filter, setFilter] = useState('All');
+  const [lifeLinkScreenshot, setLifeLinkScreenshot] = useState(0);
   const closeDetails = () => setShowDetails(false);
+  const changeLifeLinkScreenshot = (offset) => {
+    setLifeLinkScreenshot((current) => (current + offset + lifeLinkScreenshots.length) % lifeLinkScreenshots.length);
+  };
+  const projectItems = [
+    {
+      id: 'lifelink',
+      title: 'LifeLink',
+      subtitle: 'Blood Donor Finder',
+      description: 'A donor-finding web application with donor registration, blood-group filters, and city-based search.',
+      category: 'Web apps',
+      technologies: ['Python', 'Flask', 'SQLite'],
+      repository: lifeLinkRepository,
+    },
+    {
+      id: 'portfolio',
+      title: 'Developer Portfolio',
+      subtitle: 'Personal website',
+      description: 'A responsive React portfolio with a Node.js contact API, project highlights, and certificate previews.',
+      category: 'React + Node',
+      technologies: ['React', 'Vite', 'Node.js', 'Express'],
+      repository: 'https://github.com/Fahadfaheem320/Fahad-Faheem',
+    },
+  ];
+  const filters = ['All', 'Web apps', 'Python', 'React + Node'];
+  const visibleProjects = filter === 'All' ? projectItems : projectItems.filter((project) => (
+    project.category === filter || project.technologies.includes(filter)
+  ));
   return (
     <section className="projects-section section-pad" id="projects">
       <div className="page-width">
-        <div className="projects-heading">
-          <SectionHeading number="03" eyebrow="SELECTED WORK" title={<>Useful things,<br /><span>built with purpose.</span></>} description="A practical project focused on helping people find blood donors when time matters." />
-          <span className="project-total">01 <span>PROJECT</span></span>
+        <div className="projects-gallery">
+          <div className="gallery-heading">
+            <h2>Featured Projects</h2>
+            <p>A selection of my work, built while learning and exploring.</p>
+          </div>
+          <div className="project-filters" aria-label="Filter projects">
+            {filters.map((item) => <button
+              className={filter === item ? 'active' : ''}
+              key={item}
+              onClick={() => setFilter(item)}
+              aria-pressed={filter === item}
+            >{item}</button>)}
+          </div>
+          <div className="project-grid">
+            {visibleProjects.map((project) => <article className="gallery-card" key={project.id}>
+              <div className={`gallery-image gallery-image-${project.id}`}>
+                {project.id === 'lifelink' ? (
+                  <div className="lifelink-screenshot-gallery">
+                    <img src={lifeLinkScreenshots[lifeLinkScreenshot].src} alt={lifeLinkScreenshots[lifeLinkScreenshot].alt} />
+                    <div className="life-image-controls" role="group" aria-label="LifeLink project screenshots">
+                      <button type="button" onClick={() => changeLifeLinkScreenshot(-1)} aria-label="Previous LifeLink screenshot"><ArrowRight className="rotate-left" size={13} /></button>
+                      <div className="life-image-dots">
+                        {lifeLinkScreenshots.map((screenshot, index) => <button
+                          type="button"
+                          className={index === lifeLinkScreenshot ? 'active' : ''}
+                          key={screenshot.src}
+                          onClick={() => setLifeLinkScreenshot(index)}
+                          aria-label={`Show LifeLink screenshot ${index + 1}`}
+                          aria-pressed={index === lifeLinkScreenshot}
+                        />)}
+                      </div>
+                      <button type="button" onClick={() => changeLifeLinkScreenshot(1)} aria-label="Next LifeLink screenshot"><ArrowRight size={13} /></button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="mini-portfolio" aria-hidden="true">
+                    <div className="mini-portfolio-nav"><b>ff.</b><span>ABOUT&nbsp;&nbsp; WORK&nbsp;&nbsp; CONTACT</span></div>
+                    <div className="mini-portfolio-body"><div><small>AI STUDENT · DEVELOPER</small><strong>Hi, I am Fahad.</strong><i>Curious mind.<br />Building useful things.</i></div><img src="/assets/fahad-faheem-profile.webp" alt="" /></div>
+                  </div>
+                )}
+              </div>
+              <div className="gallery-card-content">
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="gallery-tags">{project.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
+                <div className="gallery-actions">
+                  {project.id === 'lifelink' && <button className="gallery-button primary" onClick={() => setShowDetails(true)}>Project details <ArrowRight size={14} /></button>}
+                  <a className="gallery-button secondary" href={project.repository} target="_blank" rel="noreferrer"><Github size={14} /> GitHub</a>
+                </div>
+              </div>
+            </article>)}
+            {visibleProjects.length === 0 && <p className="no-projects">No projects match this filter yet.</p>}
+          </div>
+          <div className="project-pagination" aria-label="Project count">Showing {visibleProjects.length} of {projectItems.length} projects</div>
         </div>
-        <article className="project-card">
-          <div className="project-visual">
-            <div className="project-visual-label"><span>CASE STUDY / 001</span><span>HEALTHCARE</span></div>
-            <div className="project-illustration">
-              <div className="blood-drop">+</div>
-              <div className="map-path path-a" /><div className="map-path path-b" />
-              <div className="map-pin pin-a"><MapPin size={17} /></div><div className="map-pin pin-b"><MapPin size={17} /></div>
-              <div className="donor-card"><span className="donor-avatar">A</span><span><b>Donor nearby</b><small>Availability tracked</small></span><span className="donor-group">B+</span></div>
-              <div className="project-visual-caption">Connecting people<br />to a helping hand.</div>
-            </div>
-            <span className="visual-foot">LIFELINK <span>↗</span></span>
-          </div>
-          <div className="project-info">
-            <div className="project-meta"><span>01 — FEATURED PROJECT</span><span className="status-tag">Web application</span></div>
-            <h3>LifeLink</h3>
-            <h4>Blood Donor Finder</h4>
-            <p>A web application developed to help users locate available blood donors through donor registration, blood group filters, and city-based search.</p>
-            <div className="project-stack"><span>Python</span><span>Flask</span><span>SQLite</span></div>
-            <button className="project-link" onClick={() => setShowDetails(true)}>Explore project <ArrowRight size={17} /></button>
-          </div>
-        </article>
-        <div className="project-caption"><span>01 / 01</span><span>More projects will appear here as I build them.</span></div>
       </div>
       {showDetails && <ProjectModal onClose={closeDetails} />}
     </section>
@@ -228,7 +281,7 @@ function Education() {
   return (
     <section className="education-section section-pad" id="education">
       <div className="page-width education-layout">
-        <div><SectionHeading number="04" eyebrow="THE LEARNING PATH" title={<>A foundation for<br /><span>what comes next.</span></>} description="My academic journey so far." /></div>
+        <div><SectionHeading number="03" eyebrow="THE LEARNING PATH" title={<>A foundation for<br /><span>what comes next.</span></>} description="My academic journey so far." /></div>
         <div className="timeline">
           {education.map((item, index) => <article className={`timeline-item ${item.current ? 'timeline-current' : ''}`} key={item.credential}>
             <span className="timeline-marker">{item.current ? <GraduationCap size={17} /> : <span>{String(index + 1).padStart(2, '0')}</span>}</span>
@@ -243,30 +296,87 @@ function Education() {
   );
 }
 
+const certificates = [
+  {
+    id: 'coursera',
+    category: 'COURSE · COURSERA',
+    title: 'Introduction to AI for Beginners',
+    issuer: 'SkillsBooster Academy via Coursera',
+    date: '23 Dec 2026',
+    detail: 'Credential ID · 59F1I1BYJDQO',
+    file: '/assets/coursera-introduction-to-ai.pdf',
+    verification: 'https://coursera.org/verify/59F1I1BYJDQO',
+    format: 'pdf',
+  },
+  {
+    id: 'python',
+    category: 'DIGISKILLS TRAINING',
+    title: 'Artificial Intelligence Using Python',
+    issuer: 'DigiSkills Training Program · DSTP 3.0, Batch 03',
+    date: '20 Jul 2026',
+    detail: 'Certificate ID · JXRPZYQMK · Apr–Jul 2026',
+    file: '/assets/digiskills-ai-using-python.jpg',
+    verification: 'https://digiskills.pk/verify',
+    format: 'image',
+  },
+  {
+    id: 'digital-literacy',
+    category: 'DIGISKILLS TRAINING',
+    title: 'Digital Literacy',
+    issuer: 'DigiSkills Training Program · DSTP 3.0, Batch 04',
+    date: '18 Nov 2026',
+    detail: 'Certificate ID · 6EUU8STMK · Aug–Oct 2026',
+    file: '/assets/digiskills-digital-literacy.pdf',
+    verification: 'https://digiskills.pk/verify',
+    format: 'pdf',
+  },
+];
+
+function CertificateModal({ certificate, onClose }) {
+  useEffect(() => {
+    const close = (event) => { if (event.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', close);
+    document.body.classList.add('modal-open');
+    return () => { window.removeEventListener('keydown', close); document.body.classList.remove('modal-open'); };
+  }, [onClose]);
+
+  return (
+    <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <section className="certificate-modal" role="dialog" aria-modal="true" aria-labelledby="certificate-title">
+        <button className="icon-button modal-close" onClick={onClose} aria-label="Close certificate preview"><X size={19} /></button>
+        <div className="certificate-file-preview">
+          {certificate.format === 'image'
+            ? <img src={certificate.file} alt={`${certificate.title} certificate`} />
+            : <iframe src={`${certificate.file}#toolbar=0&navpanes=0`} title={`${certificate.title} certificate preview`} />}
+        </div>
+        <div className="certificate-modal-footer">
+          <span>{certificate.detail}</span>
+          <a className="button button-dark" href={certificate.file} download>Download certificate <Download size={15} /></a>
+        </div>
+      </section>
+    </div>
+  );
+}
+
 function Learning() {
-  const [showCertificate, setShowCertificate] = useState(false);
+  const [activeCertificate, setActiveCertificate] = useState(null);
+  const closeCertificate = () => setActiveCertificate(null);
   return (
     <section className="learning-section section-pad" id="learning">
       <div className="page-width learning-layout">
-        <SectionHeading number="05" eyebrow="ALWAYS IN PROGRESS" title={<>Keep learning.<br /><span>Keep moving.</span></>} description="Courses and training that are part of my ongoing learning journey." />
+        <SectionHeading number="04" eyebrow="ALWAYS IN PROGRESS" title={<>Keep learning.<br /><span>Keep moving.</span></>} description="Courses and training that are part of my ongoing learning journey." />
         <div className="learning-list">
-          <article className="learning-item certificate-item">
-            <div className="learning-mark coursera-mark">C</div>
-            <div className="learning-main"><span>COURSE · COURSERA</span><h3>Introduction to AI for Beginners</h3><p>SkillsBooster Academy <i>·</i> Dec 23, 2026</p></div>
-            <div className="learning-actions"><button onClick={() => setShowCertificate(true)}>Certificate <ArrowUpRight size={15} /></button><a href="https://coursera.org/verify/59F1I1BYJDQO" target="_blank" rel="noreferrer">Verify <ExternalLink size={14} /></a></div>
-          </article>
-          <article className="learning-item"><div className="learning-mark"><BrainCircuit size={21} /></div><div className="learning-main"><span>TRAINING</span><h3>AI Using Python</h3><p>Training details not provided</p></div></article>
-          <article className="learning-item"><div className="learning-mark"><Laptop2 size={20} /></div><div className="learning-main"><span>TRAINING</span><h3>Digital Literacy</h3><p>Training details not provided</p></div></article>
+          {certificates.map((certificate, index) => <article className="learning-item" key={certificate.id}>
+            <div className={`learning-mark ${index === 0 ? 'coursera-mark' : ''}`}>{index === 0 ? 'C' : index === 1 ? <BrainCircuit size={21} /> : <Laptop2 size={20} />}</div>
+            <div className="learning-main"><span>{certificate.category}</span><h3>{certificate.title}</h3><p>{certificate.issuer} <i>·</i> {certificate.date}</p></div>
+            <div className="learning-actions">
+              <button onClick={() => setActiveCertificate(certificate)}>View certificate <ArrowUpRight size={15} /></button>
+              <a href={certificate.verification} target="_blank" rel="noreferrer">Verify <ExternalLink size={14} /></a>
+            </div>
+          </article>)}
         </div>
       </div>
-      {showCertificate && <div className="modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowCertificate(false); }}>
-        <section className="certificate-modal" role="dialog" aria-modal="true" aria-labelledby="certificate-title">
-          <button className="icon-button modal-close" onClick={() => setShowCertificate(false)} aria-label="Close certificate details"><X size={19} /></button>
-          <div className="certificate-preview"><span className="certificate-seal">C</span><span className="certificate-overline">CERTIFICATE OF COMPLETION</span><h2 id="certificate-title">Introduction to AI for Beginners</h2><p>Issued by SkillsBooster Academy via Coursera</p><div className="certificate-rule" /><span>DECEMBER 23, 2026</span><small>Credential ID · 59F1I1BYJDQO</small></div>
-          <p className="certificate-disclaimer">Preview recreated from the provided course details. Original certificate file was not included.</p>
-          <a className="button button-dark verify-button" href="https://coursera.org/verify/59F1I1BYJDQO" target="_blank" rel="noreferrer">Verify on Coursera <ExternalLink size={15} /></a>
-        </section>
-      </div>}
+      {activeCertificate && <CertificateModal certificate={activeCertificate} onClose={closeCertificate} />}
     </section>
   );
 }
@@ -300,7 +410,7 @@ function Contact() {
     <section className="contact-section section-pad" id="contact">
       <div className="page-width contact-layout">
         <div className="contact-copy">
-          <SectionHeading number="06" eyebrow="SAY HELLO" title={<>Good things start<br /><span>with a conversation.</span></>} description="Open to entry-level opportunities and thoughtful conversations about software, AI, and learning." light />
+          <SectionHeading number="05" eyebrow="SAY HELLO" title={<>Good things start<br /><span>with a conversation.</span></>} description="Open to entry-level opportunities and thoughtful conversations about software, AI, and learning." light />
           <a className="contact-email" href={`mailto:${email}`}>{email}<ArrowUpRight size={18} /></a>
           <span className="contact-location"><MapPin size={15} /> Charsadda, Pakistan</span>
         </div>

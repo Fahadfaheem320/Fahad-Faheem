@@ -1,6 +1,6 @@
 # Fahad Faheem Portfolio
 
-A React portfolio with a small Node.js/Express contact-message API and SQLite storage. It uses the information provided in the project brief; no personal photo, original certificate PDF, CV file, or social profile URLs were supplied.
+A React portfolio with a small Node.js/Express contact-message API and SQLite storage. Supplied portrait, certificates, and LifeLink project screenshots are in `public/assets`, and the project cards link to their repositories. The downloadable CV is a redacted copy with the phone number, date of birth, and residential address removed.
 
 ## Requirements
 
